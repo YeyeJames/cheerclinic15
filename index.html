@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>佳樂診所治療排程預約系統</title>
+    
+    <!-- 1. 路徑自動校正器：防止 GitHub Pages 根目錄偏移 -->
+    <script>
+      (function() {
+        // 如果網址結尾不是斜線且不是檔案(不含點)，則自動補上斜線並重定向
+        var path = window.location.pathname;
+        if (path.length > 1 && !path.endsWith('/') && !path.split('/').pop().includes('.')) {
+          window.location.replace(window.location.href + '/');
+        }
+
+        // 錯誤監控
+        window.addEventListener('error', function(e) {
+          var root = document.getElementById('root');
+          if (root && root.innerHTML.length < 50) {
+            root.innerHTML = '<div style="padding:24px; color:#b91c1c; font-family:sans-serif; background:#fef2f2; border:2px solid #fee2e2; border-radius:16px; margin:20px;">' +
+              '<h2 style="margin:0 0 12px 0; font-size:18px;">⚠️ 系統載入攔截</h2>' +
+              '<p style="font-weight:bold;">' + (e.message || '資源載入失敗') + '</p>' +
+              '<p style="font-size:13px; color:#7f1d1d; margin-top:12px;">請嘗試重新整理頁面，或檢查網路連接 esm.sh 是否正常。</p></div>';
+          }
+        }, true);
+      })();
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- 必須先載入 Shim 處理 Import Map -->
+    <script async src="https://ga.jspm.io/npm:es-module-shims@1.10.0/dist/es-module-shims.js"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { cheer: { yellow: '#f9e076', orange: '#ffb85f', dark: '#44403c', light: '#fffbf0' } },
+            fontFamily: { sans: ['"Noto Sans TC"', 'Nunito', 'sans-serif'] },
+            borderRadius: { '4xl': '2.5rem', '5xl': '3rem' }
+          }
+        }
+      }
+    </script>
+
+    <!-- 修正後的唯一的 Import Map：移除所有重複/衝突的項目 -->
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.0.0",
+    "react-dom": "https://esm.sh/react-dom@19.0.0",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+    "lucide-react": "https://esm.sh/lucide-react@0.463.0?external=react",
+    "recharts": "https://esm.sh/recharts@2.13.3?external=react,react-dom",
+    "date-fns": "https://esm.sh/date-fns@4.1.0",
+    "date-fns/locale": "https://esm.sh/date-fns@4.1.0/locale",
+    "firebase/app": "https://esm.sh/firebase@10.8.1/app",
+    "firebase/firestore": "https://esm.sh/firebase@10.8.1/firestore",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "date-fns/": "https://esm.sh/date-fns@^4.1.0/",
+    "firebase/": "https://esm.sh/firebase@^12.9.0/"
+  }
+}
+</script>
+    
+    <style>
+      body { background-color: #fdfaf6; margin: 0; }
+      #root:empty::before {
+        content: "正在載入佳樂診所系統...";
+        display: flex; justify-content: center; align-items: center;
+        height: 100vh; color: #a8a29e; font-family: sans-serif;
+      }
+    </style>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <!-- 使用 ./index.tsx 並配合頂部的重定向腳本，這是最穩定的做法 -->
+    <script type="module" src="./index.tsx"></script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
